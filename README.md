@@ -4,6 +4,8 @@ AWAKE HELIX 静态收益、50/50（及任意比例）复投策略与 P1–P7 动
 
 这是一个**纯静态网站**，可直接由 GitHub Pages 托管。页面首次加载读取 `data/snapshot.json`；点击“抓取最新数据”会在浏览器中直接调用 Awake Helix 官方 API、Anubis Chain RPC 与第三方候选地址列表，重新计算当前价格、费率、LP 利率和 P 级月收入中位数，并保存在访客自己的浏览器缓存中。无需 Node 服务器、数据库或 GitHub Token。
 
+首屏“协议底盘”参考[阿郎老师的 AiLGNS 观测站](https://dixonwei.github.io/ailgns-monitor/)口径：直接读取协议储备地址的 DAI 余额与 AiLGNS/DAI 主池的 DAI 侧余额；同时显示官方最新已结算日的增长、网络、共识三池实际分配额、各自占比与合计。三池数据取官方 `/api/v1/emission` 的 `growthApproved`、`networkApproved`、`consensusApproved`。
+
 ## 部署
 
 将本目录全部文件放到 GitHub 仓库根目录 → Settings → Pages → Deploy from a branch → `main` / `/(root)`。
@@ -26,6 +28,7 @@ AWAKE HELIX 静态收益、50/50（及任意比例）复投策略与 P1–P7 动
 - `https://awakehelix.io/api/v1/emission`
 - `https://awakehelix.io/api/v1/level`、`/level/{address}`、`/community/{address}`
 - `https://rpc.anubispace.org`：Oracle、PowerLedger、Turbine、AiLGNS、GaugeLPManager 只读 `eth_call`
+- DAI 合约 `balanceOf`：协议储备 `0x27Cb55eE75E777fF972B74B6E68782D12Bd4ec46` 和 AiLGNS/DAI 主池 `0x0a1Cce65d995C6C5100e6F5bA3c388Ef34CEcaf0`
 - `https://dixonwei.github.io/ailgns-monitor/data.json`：仅用于发现候选钱包地址，再逐个向官方 API 核对
 
 以上数据源均返回 `Access-Control-Allow-Origin: *`，因此纯静态页面可直接在浏览器刷新。
