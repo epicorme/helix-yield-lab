@@ -558,3 +558,91 @@ h2{color:#102b50}
 .loading-card span{color:#527293}
 .loading-card small{color:#738ba7}
 .loader{border-color:rgba(37,99,235,.14);border-top-color:#2563eb}
+
+/* ============================================================
+   01 · Protocol backing & today's actual dynamic distribution
+   ============================================================ */
+.backing-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:16px}
+.backing-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:252px;padding:26px 28px 24px;border-radius:22px}
+.reserve-card{color:#fff;border:1px solid rgba(50,117,224,.4);background:
+  radial-gradient(360px 250px at 88% 4%,rgba(125,211,252,.3),transparent 67%),
+  radial-gradient(280px 230px at 8% 112%,rgba(56,189,248,.2),transparent 72%),
+  linear-gradient(135deg,#113577 0%,#1c4fc3 55%,#0a86c6 100%);
+  box-shadow:0 22px 48px rgba(28,77,180,.24),inset 0 1px 0 rgba(255,255,255,.18)}
+.reserve-card::before,.reserve-card::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.reserve-card::before{width:210px;height:210px;right:-54px;top:-92px;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 49px rgba(255,255,255,.022)}
+.reserve-card::after{width:110px;height:110px;left:-45px;bottom:-60px;background:rgba(103,232,249,.09);border:1px solid rgba(255,255,255,.11)}
+.pool-card{border:1px solid rgba(54,111,184,.17);background:
+  radial-gradient(310px 240px at 100% 0,rgba(125,211,252,.18),transparent 67%),
+  linear-gradient(150deg,#ffffff 0%,#f6fbff 60%,#edf6ff 100%);
+  box-shadow:0 16px 40px rgba(48,94,155,.1),inset 0 1px 0 #fff}
+.pool-card::after{content:"";position:absolute;width:170px;height:170px;right:-65px;bottom:-95px;border:1px solid rgba(37,99,235,.09);border-radius:50%;box-shadow:0 0 0 22px rgba(37,99,235,.025);pointer-events:none;z-index:-1}
+.backing-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.backing-label{display:block;font-size:14px;line-height:1.25;font-weight:700;letter-spacing:.02em;color:#143b70}
+.backing-card-head small{display:block;margin-top:5px;font:500 8.5px var(--mono);letter-spacing:.15em;color:#7994b1}
+.reserve-card .backing-label{color:#fff}
+.reserve-card .backing-card-head small{color:rgba(219,234,254,.72)}
+.backing-chip{flex:none;padding:5px 9px;border-radius:999px;border:1px solid rgba(37,99,235,.16);background:rgba(239,247,255,.9);color:#386dae;font-size:9px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
+.reserve-card .backing-chip{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.11);color:#e0f2fe}
+.backing-value{display:flex;align-items:baseline;gap:9px;margin:20px 0 12px;min-width:0}
+.backing-value span{font:700 clamp(33px,3.5vw,49px)/1.06 var(--mono);letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.backing-value small{font:600 12px var(--mono);letter-spacing:.06em;opacity:.72}
+.reserve-card .backing-value span{color:#fff;text-shadow:0 4px 22px rgba(4,25,68,.22)}
+.pool-card .backing-value span{color:#134383}
+.pool-card .backing-value small{color:#6084ad}
+.backing-desc{margin:0;max-width:520px;font-size:11.5px;line-height:1.75;color:#637f9f}
+.reserve-card .backing-desc{color:rgba(232,243,255,.8)}
+.backing-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:17px}
+.onchain-live{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;color:#5881a9;white-space:nowrap}
+.onchain-live i{width:6px;height:6px;border-radius:50%;background:#0ea5b7;box-shadow:0 0 0 3px rgba(14,165,183,.12)}
+.reserve-card .onchain-live{color:#cbe9ff}
+.reserve-card .onchain-live i{background:#67e8f9;box-shadow:0 0 0 3px rgba(103,232,249,.14),0 0 9px rgba(103,232,249,.55)}
+.backing-foot code{font:9px var(--mono);color:#7e96b2;letter-spacing:.01em}
+.reserve-card .backing-foot code{color:rgba(210,231,255,.66)}
+
+.flow-panel{margin-top:16px;padding:25px 28px 22px;border-radius:22px;border:1px solid rgba(54,111,184,.15);background:linear-gradient(160deg,rgba(255,255,255,.99),rgba(245,250,255,.96));box-shadow:0 16px 42px rgba(48,94,155,.09)}
+.flow-panel-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:19px}
+.flow-kicker{display:block;font:500 8px var(--mono);letter-spacing:.15em;color:#3574c9;margin-bottom:5px}
+.flow-panel-head h3{margin:0;color:#183b65;font:700 20px/1.35 var(--sans);letter-spacing:-.03em}
+.flow-period{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:10px;color:#607d9d}
+.settled-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid rgba(12,151,139,.18);background:rgba(226,249,242,.88);color:#0d7b6b;font-size:9.5px}
+.settled-pill i{width:6px;height:6px;border-radius:50%;background:#10a88f;box-shadow:0 0 0 3px rgba(16,168,143,.12)}
+.settled-pill b{font-weight:650}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flow-card{--pool:#2563eb;--pool-soft:rgba(37,99,235,.1);padding:18px 18px 17px;border-radius:16px;border:1px solid rgba(37,99,235,.16);background:linear-gradient(150deg,#f8fbff,#fff);box-shadow:0 8px 22px rgba(48,94,155,.055)}
+.flow-card.growth{--pool:#c4861c;--pool-soft:rgba(196,134,28,.1);border-color:rgba(196,134,28,.19);background:linear-gradient(150deg,#fffaf0,#fff 72%)}
+.flow-card.consensus{--pool:#6c58d4;--pool-soft:rgba(108,88,212,.1);border-color:rgba(108,88,212,.18);background:linear-gradient(150deg,#f7f4ff,#fff 72%)}
+.flow-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flow-pool-name{display:flex;align-items:center;gap:9px;min-width:0}
+.flow-pool-name>i{width:8px;height:8px;border-radius:3px;flex:none;background:var(--pool);box-shadow:0 0 0 4px var(--pool-soft)}
+.flow-pool-name small{display:block;font:500 7.5px var(--mono);letter-spacing:.12em;color:#8197b0;margin-bottom:2px;white-space:nowrap}
+.flow-pool-name h4{margin:0;font-size:13px;line-height:1.3;font-weight:700;color:#294c75}
+.flow-share{flex:none;padding:4px 7px;border-radius:999px;background:var(--pool-soft);color:var(--pool);font:650 9px var(--mono);white-space:nowrap}
+.flow-amount{display:flex;align-items:baseline;gap:7px;margin:19px 0 13px}
+.flow-amount strong{font:700 clamp(25px,2.15vw,32px)/1 var(--mono);letter-spacing:-.05em;color:var(--pool);font-variant-numeric:tabular-nums}
+.flow-amount span{font:500 9px var(--mono);letter-spacing:.03em;color:#7a91ab}
+.flow-bar{height:5px;border-radius:99px;background:var(--pool-soft);overflow:hidden}
+.flow-bar i{display:block;width:0;height:100%;border-radius:inherit;background:var(--pool);transition:width .5s ease}
+.flow-total{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:14px;padding:14px 18px;border-radius:14px;border:1px solid rgba(37,99,235,.13);background:linear-gradient(100deg,#edf6ff,#f9fbff 52%,#eef6ff)}
+.flow-total small{display:block;margin-bottom:4px;font-size:9px;color:#6683a2}
+.flow-total strong{display:flex;align-items:baseline;gap:7px;font:700 25px/1.15 var(--mono);letter-spacing:-.04em;color:#164285;font-variant-numeric:tabular-nums}
+.flow-total strong em{font:500 9px var(--mono);font-style:normal;letter-spacing:.04em;color:#6382a5}
+.flow-total p{margin:0;font-size:9.5px;line-height:1.65;color:#6b85a3;text-align:right}
+.flow-total p b{color:#315b8e;font-weight:650}
+.flow-note{margin:13px 0 0;font-size:9.5px;line-height:1.7;color:#7189a4}
+.flow-note b{color:#415f82;font-weight:650}
+@media(max-width:900px){
+  .backing-grid{grid-template-columns:1fr}
+  .backing-card{min-height:230px}
+}
+@media(max-width:700px){
+  .backing-card{padding:22px 20px;border-radius:19px;min-height:220px}
+  .backing-value{flex-wrap:wrap;gap:5px 8px;margin-top:18px}
+  .backing-value span{font-size:clamp(27px,8.2vw,38px)}
+  .flow-panel{padding:21px 17px 18px;border-radius:19px}
+  .flow-grid{grid-template-columns:1fr}
+  .flow-card{padding:17px 16px}
+  .flow-amount strong{font-size:30px}
+  .flow-total{align-items:flex-start;padding:14px}
+  .flow-total p{text-align:left}
+}
