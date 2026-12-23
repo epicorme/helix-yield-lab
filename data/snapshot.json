@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-12-23T08:05:50.911Z",
+  "source": "初始快照：Awake Helix 官方API、Oracle/合约读取、Anubis事件、第三方监测站候选地址+官方逐钱包API",
+  "network": {
+    "name": "Anubis Chain",
+    "chainId": 6714,
+    "block": 22386270,
+    "blockTime": "2026-12-23T08:05:50.000Z",
+    "currentDay": 87,
+    "currentEpoch": 13,
+    "lastSettledDay": 86,
+    "genesis": "2026-09-28T00:00:00+08:00"
+  },
+  "market": {
+    "aiPriceUsd": 933.5557859931654,
+    "aiPriceOracle": 933.5557859931654,
+    "aiPriceDailyClose": 931.7663204399065,
+    "lgnsPriceUsd": 0.10447027589024997,
+    "trendDailyRate": 0.001725956396061466,
+    "trendWindow": {
+      "days": 7,
+      "fromDay": 79,
+      "toDay": 86,
+      "fromPrice": 920.5866917294301,
+      "toPrice": 931.7663204399065,
+      "observations": [
+        {
+          "day": 79,
+          "price": 920.5866917294301
+        },
+        {
+          "day": 80,
+          "price": 922.0340168497779
+        },
+        {
+          "day": 81,
+          "price": 924.222771121353
+        },
+        {
+          "day": 82,
+          "price": 925.6057563191149
+        },
+        {
+          "day": 83,
+          "price": 926.9892607190178
+        },
+        {
+          "day": 84,
+          "price": 928.4573060948468
+        },
+        {
+          "day": 85,
+          "price": 929.795264942463
+        },
+        {
+          "day": 86,
+          "price": 931.7663204399065
+        }
+      ],
+      "method": "7个连续日价格变动的算术平均，按日复利应用"
+    },
+    "oneYearTrendMultiple": 1.8765426267000467
+  },
+  "rules": {
+    "powerMultiplier": 2.5,
+    "dailyPowerDecay": 0.0027945205479452057,
+    "turbineFeeRate": 0.025,
+    "sellFeeRate": 0.03,
+    "dynamicSellFeeRate": 0,
+    "dexFeeRate": 0.0030000000000000005,
+    "lpExitRetainRate": 0.05,
+    "communityTotal": 163800000,
+    "communityDailyBudget": 31500,
+    "factorBps": 5000,
+    "riskLevel": 2,
+    "lastSettledDay": 86,
+    "lastFactorHoldDays": 29,
+    "notes": "每日衰减因子为截至第86日的链上实测值(18199/18250)；刷新时价格、倍率、税费、预算、执行系数与LP数据会重新抓取。",
+    "staticDistributedLastSettled": 1225.7221591786997,
+    "dynamicDistributedLastSettled": 0
+  },
+  "lp": {
+    "key": "AILGNS_LGNS_PAIR",
+    "pairAddress": "0xc5029d6e80D2FDCE321B2b51010E9Ce3b1eDf1a2",
+    "name": "AiLGNS / LGNS 卫星池",
+    "apr": 1.6589989201186375,
+    "aprPct": 165.89989201186376,
+    "dailyRate": 0.004545202520872979,
+    "dailyRatePct": 0.4545202520872979,
+    "sevenDayRealizedDailyRate": 0.004542724570557897,
+    "latestDayRealizedDailyRate": 0.0049405257700980655,
+    "tvlUsd": 82487378.75600393,
+    "userLpUsd": 82044331.61842315,
+    "volume24hUsd": 0,
+    "fees24hUsd": 0,
+    "price": 931.7663204399065,
+    "weightBps": 8150,
+    "healthScore": 5920,
+    "status": 1,
+    "reserves": {
+      "aiLGNS": 44817.83077976669,
+      "LGNS": 400496168.7290674
+    },
+    "latestUserRewardAi": 435.0255270655421,
+    "sevenDayUserRewardAi": 2799.987025281558,
+    "source": "官方 /api/v1/pools；历史日志核实"
+  },
+  "dynamic": {
+    "asOfDay": 86,
+    "currentDay": 87,
+    "officialCounts": {
+      "P1": 405,
+      "P2": 97,
+      "P3": 25,
+      "P4": 4,
+      "P5": 2,
+      "P6": 0,
+      "P7": 0
+    },
+    "window": {
+      "label": "过去30个已结算日（第57–86日）",
+      "days": 30,
+      "fromDay": 57,
+      "toDay": 86
+    },
+    "levels": {
+      "P1": {
+        "officialMembers": 405,
+        "verifiedSample": 374,
+        "fullSample": 162,
+        "monthlyMedianAi": 3.199667325229584,
+        "consensusOnlyMedianAi": 2.0554,
+        "monthlyMedianUsd": 2987.0679447213533,
+        "consensusOnlyMedianUsd": 1918.8305625303522,
+        "meanAi": 3.4858344933480234,
+        "minAi": 2.0554,
+        "maxAi": 8.266714643225837,
+        "componentsMedian": {
+          "growth": 0.17535968960297935,
+          "network": 0.9490565039759065,
+          "consensus": 2.0554
+        }
+      },
+      "P2": {
+        "officialMembers": 97,
+        "verifiedSample": 97,
+        "fullSample": 91,
+        "monthlyMedianAi": 7.642922247433768,
+        "consensusOnlyMedianAi": 6.014200000000001,
+        "monthlyMedianUsd": 7135.094285987681,
+        "consensusOnlyMedianUsd": 5614.591208120096,
+        "meanAi": 8.271951336617748,
+        "minAi": 4.200435363159121,
+        "maxAi": 31.637964151147834,
+        "componentsMedian": {
+          "growth": 0.31790450056424713,
+          "network": 2.603489243264679,
+          "consensus": 6.014200000000001
+        }
+      },
+      "P3": {
+        "officialMembers": 25,
+        "verifiedSample": 24,
+        "fullSample": 24,
+        "monthlyMedianAi": 47.91940878368665,
+        "consensusOnlyMedianAi": 44.4703,
+        "monthlyMedianUsd": 44735.44133138238,
+        "consensusOnlyMedianUsd": 41515.50586985186,
+        "meanAi": 43.80810363438861,
+        "minAi": 20.94901457631747,
+        "maxAi": 62.62894280377531,
+        "componentsMedian": {
+          "growth": 0.23095818305399288,
+          "network": 5.4389705437295905,
+          "consensus": 44.4703
+        }
+      },
+      "P4": {
+        "officialMembers": 4,
+        "verifiedSample": 4,
+        "fullSample": 4,
+        "monthlyMedianAi": 79.3210493767667,
+        "consensusOnlyMedianAi": 71.113,
+        "monthlyMedianUsd": 74050.62459673011,
+        "consensusOnlyMedianUsd": 66387.95260933197,
+        "meanAi": 80.51615962188721,
+        "minAi": 59.27520817845594,
+        "maxAi": 104.14733155555952,
+        "componentsMedian": {
+          "growth": 0.08650589014620583,
+          "network": 7.450795382269856,
+          "consensus": 71.113
+        }
+      },
+      "P5": {
+        "officialMembers": 2,
+        "verifiedSample": 2,
+        "fullSample": 2,
+        "monthlyMedianAi": 141.50620689590795,
+        "consensusOnlyMedianAi": 129.0286,
+        "monthlyMedianUsd": 132103.93820162083,
+        "consensusOnlyMedianUsd": 120455.39608859774,
+        "meanAi": 141.50620689590795,
+        "minAi": 139.69277449336906,
+        "maxAi": 143.31963929844687,
+        "componentsMedian": {
+          "growth": 0.22433689815229785,
+          "network": 12.253269997755659,
+          "consensus": 129.0286
+        }
+      },
+      "P6": {
+        "officialMembers": 0,
+        "verifiedSample": 0,
+        "fullSample": 0,
+        "monthlyMedianAi": null,
+        "consensusOnlyMedianAi": null,
+        "monthlyMedianUsd": null,
+        "consensusOnlyMedianUsd": null,
+        "meanAi": null,
+        "minAi": null,
+        "maxAi": null,
+        "componentsMedian": {
+          "growth": null,
+          "network": null,
+          "consensus": null
+        }
+      },
+      "P7": {
+        "officialMembers": 0,
+        "verifiedSample": 0,
+        "fullSample": 0,
+        "monthlyMedianAi": null,
+        "consensusOnlyMedianAi": null,
+        "monthlyMedianUsd": null,
+        "consensusOnlyMedianUsd": null,
+        "meanAi": null,
+        "minAi": null,
+        "maxAi": null,
+        "componentsMedian": {
+          "growth": null,
+          "network": null,
+          "consensus": null
+        }
+      }
+    },
+    "sampleNote": "从第三方监测站pLevels候选地址逐个匹配官方 /level 与 /community；P2–P5样本基本完整，P1官方405个仅识别374个，其中162个有完整30日记录。中位数使用历史满30日样本。",
+    "p0Note": "另有46个链上估算P1、官方当前P0的候选地址，过去30日人均约0.8753 AiLGNS；动态奖励并非严格只发P1+。",
+    "refreshedAt": "2026-12-23T08:06:30.329Z",
+    "candidates": 548,
+    "completed": 548,
+    "failed": 1,
+    "monitorDailyPayRatioPct": 0.2795,
+    "generatedFrom": "官方 /level + /community API 逐钱包重新计算；监测站仅用于发现候选地址"
+  },
+  "sources": {
+    "official": "https://awakehelix.io/api/v1",
+    "monitor": "https://dixonwei.github.io/ailgns-monitor/data.json",
+    "rpc": "https://rpc.anubispace.org",
+    "explorer": "https://browser.anubispace.org"
+  },
+  "external": {
+    "officialLevelSummary": {
+      "currentDay": 87,
+      "day": 86,
+      "evaluated": 541517,
+      "distribution": [
+        {
+          "level": 0,
+          "members": 540984
+        },
+        {
+          "level": 1,
+          "members": 405
+        },
+        {
+          "level": 2,
+          "members": 97
+        },
+        {
+          "level": 3,
+          "members": 25
+        },
+        {
+          "level": 4,
+          "members": 4
+        },
+        {
+          "level": 5,
+          "members": 2
+        },
+        {
+          "level": 6,
+          "members": 0
+        },
+        {
+          "level": 7,
+          "members": 0
+        }
+      ],
+      "thresholds": [
+        {
+          "level": 1,
+          "veUsd": "1000",
+          "zoneUsd": "50000",
+          "contains": null
+        },
+        {
+          "level": 2,
+          "veUsd": "3000",
+          "zoneUsd": "150000",
+          "contains": null
+        },
+        {
+          "level": 3,
+          "veUsd": "5000",
+          "zoneUsd": "500000",
+          "contains": null
+        },
+        {
+          "level": 4,
+          "veUsd": "8000",
+          "zoneUsd": "1500000",
+          "contains": null
+        },
+        {
+          "level": 5,
+          "veUsd": "10000",
+          "zoneUsd": "4000000",
+          "contains": null
+        },
+        {
+          "level": 6,
+          "veUsd": "15000",
+          "zoneUsd": null,
+          "contains": 5
+        },
+        {
+          "level": 7,
+          "veUsd": "20000",
+          "zoneUsd": null,
+          "contains": 6
+        }
+      ]
+    },
+    "emission": {
+      "factor": {
+        "day": 87,
+        "factorBps": 5000,
+        "method": "DailyFactorFinalized",
+        "snapshotDay": 86,
+        "riskLevel": 2,
+        "emergency": false,
+        "rawScore": 6646,
+        "p": 5575,
+        "l": 7989,
+        "v": 7058,
+        "h": 5910
+      },
+      "clock": {
+        "currentDay": 87,
+        "currentEpoch": 13,
+        "dayStart": 1797955200,
+        "dayEnd": 1798041600,
+        "epochStart": 1797782400,
+        "voteClose": 1798372800,
+        "genesis": 1790524800
+      }
+    },
+    "gaugeFetched": true
+  },
+  "refreshInfo": {
+    "status": "ok",
+    "startedAt": "2026-12-23T08:05:49.621Z",
+    "durationMs": 40708,
+    "dynamicCandidates": 548,
+    "dynamicCompleted": 548,
+    "dynamicFailed": 1,
+    "coreRefreshed": true,
+    "dynamicRefreshed": true
+  }
+}
