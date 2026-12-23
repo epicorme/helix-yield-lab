@@ -17,13 +17,13 @@ const state = {
   refreshing: false,
 };
 const COLORS = {
-  cyan: '#53e7ce',
-  gold: '#ffd166',
-  violet: '#b59aff',
-  blue: '#6ea8ff',
-  white: '#e8f2ff',
-  grid: 'rgba(143,178,230,.11)',
-  axis: '#7389a7',
+  cyan: '#0891b2',
+  gold: '#d18a17',
+  violet: '#7563dc',
+  blue: '#2563eb',
+  white: '#153e6d',
+  grid: 'rgba(37,99,235,.10)',
+  axis: '#5b789a',
 };
 
 function signedUsd(value, digits = 0) {
@@ -100,7 +100,7 @@ function drawLineChart(svg, { series, labels, formatter = compactUsd, yLabelEver
     out += `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2.4}" stroke-linecap="round" stroke-linejoin="round" ${s.dashed ? 'stroke-dasharray="6 6"' : ''} opacity="${s.opacity ?? 1}"/>`;
     if (s.dots !== false) {
       const last = pts[pts.length - 1];
-      out += `<circle cx="${last[0]}" cy="${last[1]}" r="3.2" fill="${COLORS.cyan}" stroke="#08172a" stroke-width="1.4" opacity="${s.opacity ?? 1}"/>`;
+      out += `<circle cx="${last[0]}" cy="${last[1]}" r="3.2" fill="${s.color}" stroke="#ffffff" stroke-width="1.6" opacity="${s.opacity ?? 1}"/>`;
     }
   });
   svg.innerHTML = out;
@@ -277,9 +277,9 @@ function renderDynamic() {
       <td><div class="level-badge"><span class="level-orb">${idx}</span><div><strong>${r.key}</strong>${highest}<small>${r.active ? 'Official level' : 'Not reached'}</small></div></div></td>
       <td><div class="member-count">${formatNumber(r.members, 0)}<small>${r.active ? `核验样本 ${r.verifiedSample} · 满30日 ${r.sample}` : '官方人数 0'}</small></div></td>
       <td class="median-cell">${r.active ? `<div class="median-main"><strong>${formatNumber(r.medianAi, 2)}</strong><small>AiLGNS</small></div><div class="median-bar"><i style="width:${width}%"></i></div>` : '<span class="empty-msg">暂无达到该等级的钱包</span>'}</td>
-      <td class="usd-cell">${r.active ? formatUsd(r.medianUsd, 0) : '<span class="muted-dash">—</span>'}</td>
+      <td class="usd-cell total-usd">${r.active ? `<div class="usd-main"><span>${formatUsd(r.medianUsd, 0)}</span><small>/ 月</small></div>` : '<span class="muted-dash">—</span>'}</td>
       <td class="median-cell consensus-cell">${r.active ? `<div class="median-main"><strong>${formatNumber(r.consensusMedianAi, 2)}</strong><small>AiLGNS</small></div><div class="median-bar"><i style="width:${cWidth}%"></i></div>` : '<span class="muted-dash">—</span>'}</td>
-      <td class="usd-cell">${r.active ? formatUsd(r.consensusMedianUsd, 0) : '<span class="muted-dash">—</span>'}</td>
+      <td class="usd-cell consensus-usd">${r.active ? `<div class="usd-main"><span>${formatUsd(r.consensusMedianUsd, 0)}</span><small>/ 月</small></div>` : '<span class="muted-dash">—</span>'}</td>
       <td>${r.active && share != null ? `<span class="share-pill">${formatPct(share, 1)}</span>` : '<span class="muted-dash">—</span>'}</td>
     </tr>`;
   }).join('');
