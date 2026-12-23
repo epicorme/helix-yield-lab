@@ -7,7 +7,7 @@
   <meta name="description" content="HELIX Yield Lab：AWAKE HELIX 静态收益、分批复投与 P 级动态奖励测算。">
   <meta name="author" content="松悬月">
   <title>HELIX Yield Lab · by 松悬月</title>
-  <link rel="stylesheet" href="./styles.css?v=20261223-light">
+  <link rel="stylesheet" href="./styles.css?v=20261223-backing">
 </head>
 <body>
   <div class="ambient ambient-a" aria-hidden="true"></div>
@@ -30,6 +30,7 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="页面导航">
+        <a href="#backing">协议底盘</a>
         <a href="#static">静态收益</a>
         <a href="#reinvest">复投策略</a>
         <a href="#dynamic">动态等级</a>
@@ -111,10 +112,71 @@
       </article>
     </section>
 
-    <!-- 01 · STATIC -->
-    <section id="static" class="lab-section">
+    <!-- 01 · PROTOCOL BACKING -->
+    <section id="backing" class="lab-section backing-section">
       <div class="section-heading">
         <div class="section-no">01</div>
+        <div>
+          <div class="section-kicker">PROTOCOL BACKING · RESERVE &amp; DAILY DISTRIBUTION</div>
+          <h2>协议底盘</h2>
+          <p>协议储备与底池里实际沉淀了多少 DAI；再看最新结算日，增长、网络、共识三池真正分出去的奖励。</p>
+        </div>
+      </div>
+      <div class="backing-grid">
+        <article class="backing-card reserve-card">
+          <div class="backing-card-head">
+            <div><span class="backing-label">协议储备价值</span><small>PROTOCOL RESERVE</small></div>
+            <span class="backing-chip">DAI 余额</span>
+          </div>
+          <div class="backing-value"><span id="reserveDai">—</span><small>DAI</small></div>
+          <p class="backing-desc">用 DAI 买算力的资金流入协议储备；这里展示储备地址当前实际持有的 DAI。</p>
+          <div class="backing-foot"><span class="onchain-live"><i></i>链上实时余额</span><code id="reserveAddress">—</code></div>
+        </article>
+        <article class="backing-card pool-card">
+          <div class="backing-card-head">
+            <div><span class="backing-label">底池（DAI）</span><small>AILGNS / DAI · DAI SIDE</small></div>
+            <span class="backing-chip">主池储备</span>
+          </div>
+          <div class="backing-value"><span id="poolDai">—</span><small>DAI</small></div>
+          <p class="backing-desc">AiLGNS / DAI 主池中 DAI 这一侧的真实余额，是协议价格发现与流动性的底座。</p>
+          <div class="backing-foot"><span class="onchain-live"><i></i>链上实时余额</span><code id="poolAddress">—</code></div>
+        </article>
+      </div>
+
+      <article class="flow-panel">
+        <div class="flow-panel-head">
+          <div><span class="flow-kicker">TODAY'S DYNAMIC REWARDS · ACTUALS</span><h3>今日动态奖励 · 三池实际分配</h3></div>
+          <div class="flow-period"><span class="settled-pill"><i></i><b id="flowStatus">链上已结算</b></span><span id="flowPeriod">—</span></div>
+        </div>
+        <div class="flow-grid">
+          <article class="flow-card growth">
+            <div class="flow-card-head"><div class="flow-pool-name"><i></i><div><small>GROWTH POOL</small><h4>增长池</h4></div></div><span class="flow-share" id="growthShare">—</span></div>
+            <div class="flow-amount"><strong id="growthAmount">—</strong><span>AiLGNS</span></div>
+            <div class="flow-bar"><i id="growthBar"></i></div>
+          </article>
+          <article class="flow-card network">
+            <div class="flow-card-head"><div class="flow-pool-name"><i></i><div><small>NETWORK POOL</small><h4>网络池</h4></div></div><span class="flow-share" id="networkShare">—</span></div>
+            <div class="flow-amount"><strong id="networkAmount">—</strong><span>AiLGNS</span></div>
+            <div class="flow-bar"><i id="networkBar"></i></div>
+          </article>
+          <article class="flow-card consensus">
+            <div class="flow-card-head"><div class="flow-pool-name"><i></i><div><small>CONSENSUS POOL</small><h4>共识池</h4></div></div><span class="flow-share" id="consensusShare">—</span></div>
+            <div class="flow-amount"><strong id="consensusAmount">—</strong><span>AiLGNS</span></div>
+            <div class="flow-bar"><i id="consensusBar"></i></div>
+          </article>
+        </div>
+        <div class="flow-total">
+          <div><small>三池动态实发合计</small><strong><span id="dynamicFlowTotal">—</span><em>AiLGNS</em></strong></div>
+          <p>最新已结算日实际值 · <b id="flowCheck">—</b></p>
+        </div>
+        <p class="flow-note"><b>口径：</b>官方排放数据中的 growthApproved、networkApproved、consensusApproved；它们是当日三池链上实际分配，不是预算上限。占比 = 各池实发 ÷ 三池实发合计。</p>
+      </article>
+    </section>
+
+    <!-- 02 · STATIC -->
+    <section id="static" class="lab-section">
+      <div class="section-heading">
+        <div class="section-no">02</div>
         <div>
           <div class="section-kicker">STATIC YIELD · ONE-TIME POWER</div>
           <h2>静态收益</h2>
@@ -182,10 +244,10 @@
       </div>
     </section>
 
-    <!-- 02 · REINVEST -->
+    <!-- 03 · REINVEST -->
     <section id="reinvest" class="lab-section alt">
       <div class="section-heading">
-        <div class="section-no">02</div>
+        <div class="section-no">03</div>
         <div>
           <div class="section-kicker">REINVESTMENT ENGINE · POWER × RIGHT SPIRAL</div>
           <h2>复投策略模拟器</h2>
@@ -273,10 +335,10 @@
       </div>
     </section>
 
-    <!-- 03 · DYNAMIC -->
+    <!-- 04 · DYNAMIC -->
     <section id="dynamic" class="lab-section">
       <div class="section-heading">
-        <div class="section-no">03</div>
+        <div class="section-no">04</div>
         <div>
           <div class="section-kicker">DYNAMIC REWARDS · COMMUNITY POWER</div>
           <h2>动态等级月收入</h2>
@@ -322,6 +384,6 @@
       <small>动态等级需要核对约 500 个候选钱包，通常需要十几秒。</small>
     </div>
   </div>
-  <script type="module" src="./app.js?v=20261223-light"></script>
+  <script type="module" src="./app.js?v=20261223-backing"></script>
 </body>
 </html>
