@@ -16,6 +16,9 @@ const ADDR = {
   ailgns: '0x256EdB652db43E721EC6A12B6b51b6967D3bb8cB',
   lgns: '0x4D1D808a081FdAc440703b3765FC61f8028C06B8',
   lpManager: '0x5DDC8a13eaBda89593BEB885aB8b2afda26a3587',
+  dai: '0x83fd06f0846d9d90b3016bf670efe2e0b11cde14',
+  protocolReserve: '0x27Cb55eE75E777fF972B74B6E68782D12Bd4ec46',
+  ailgnsDaiPool: '0x0a1Cce65d995C6C5100e6F5bA3c388Ef34CEcaf0',
 };
 const SELECTOR = {
   ailgnsPriceUsd: '0xed450b30',
@@ -25,6 +28,7 @@ const SELECTOR = {
   dynamicFeeBps: '0xfe023865',
   lpRetainBps: '0x52e4ed03',
   tokenPriceUsd: '0x71616bda',
+  balanceOf: '0x70a08231',
 };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let rpcIndex = 0;
@@ -106,6 +110,8 @@ async function refreshCore(previous) {
     readUint(ADDR.ailgns, SELECTOR.sellFeeBps),
     readUint(ADDR.ailgns, SELECTOR.dynamicFeeBps),
     readUint(ADDR.lpManager, SELECTOR.lpRetainBps),
+    readUint(ADDR.dai, SELECTOR.balanceOf + padAddress(ADDR.protocolReserve)),
+    readUint(ADDR.dai, SELECTOR.balanceOf + padAddress(ADDR.ailgnsDaiPool)),
   ]);
   const value = (i, fallback) => (r[i].status === 'fulfilled' ? r[i].value : null) ?? fallback;
   const blockObj = value(1, null);
@@ -118,6 +124,12 @@ async function refreshCore(previous) {
   const sellBase = value(6, null) ? Number(value(6)) / 10000 : previous.rules.sellFeeRate;
   const sellDynamic = value(7, null) ? Number(value(7)) / 10000 : (previous.rules.dynamicSellFeeRate || 0);
   const lpRetain = value(8, null) ? Number(value(8)) / 10000 : previous.rules.lpExitRetainRate;
+  const daiBalance = (i) => {
+    const raw = value(i, null);
+    return raw == null ? null : Number(BigInt(raw) / 10000000000n) / 1e8;
+  };
+  const reserveDai = daiBalance(9) ?? previous.backing?.reserveDai ?? null;
+  const poolDai = daiBalance(10) ?? previous.backing?.poolDai ?? null;
 
   const series = [...overview.series].sort((a, b) => a.day - b.day).slice(-8);
   const prices = series.map((x) => Number(x.price));
@@ -132,6 +144,37 @@ async function refreshCore(previous) {
   if (main && Number(main.volume24hUsd) > 0 && Number(main.fees24hUsd) > 0) {
     const observed = Number(main.fees24hUsd) / Number(main.volume24hUsd);
     if (observed > 0 && observed < 0.02) dexFee = observed;
+  }
+  const settledDynamic = [...(emission.recentDays || [])]
+    .sort((a, b) => a.day - b.day)
+    .reverse()
+    .find((x) => x.growthApproved != null && x.networkApproved != null && x.consensusApproved != null);
+  let dailyDynamic = previous.backing?.dailyDynamic ?? null;
+  if (settledDynamic) {
+    const growth = num(settledDynamic.growthApproved, 0);
+    const network = num(settledDynamic.networkApproved, 0);
+    const consensus = num(settledDynamic.consensusApproved, 0);
+    const total = growth + network + consensus;
+    let settlementDate = previous.backing?.dailyDynamic?.settlementDate ?? null;
+    if (emission.clock?.genesis) {
+      const d = new Date((Number(emission.clock.genesis) + settledDynamic.day * 86400 + 8 * 3600) * 1000);
+      settlementDate = `${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
+    }
+    dailyDynamic = {
+      day: settledDynamic.day,
+      settlementDate,
+      growth,
+      network,
+      consensus,
+      total,
+      shares: {
+        growth: total > 0 ? growth / total : 0,
+        network: total > 0 ? network / total : 0,
+        consensus: total > 0 ? consensus / total : 0,
+      },
+      status: '链上已结算',
+      source: '官方 /emission recentDays：growthApproved / networkApproved / consensusApproved',
+    };
   }
   return {
     ...previous,
@@ -192,6 +235,16 @@ async function refreshCore(previous) {
       weightBps: lgp.weightBps ?? previous.lp.weightBps,
       healthScore: lgp.healthScore ?? previous.lp.healthScore,
       status: lgp.status ?? previous.lp.status,
+    },
+    backing: {
+      reserveDai,
+      poolDai,
+      reserveAddress: ADDR.protocolReserve,
+      poolAddress: ADDR.ailgnsDaiPool,
+      daiAddress: ADDR.dai,
+      block: blockNumber,
+      blockTime,
+      dailyDynamic,
     },
     external: { gaugeFetched: Boolean(gauge) },
   };
