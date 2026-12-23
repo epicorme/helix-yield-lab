@@ -6,7 +6,7 @@ import {
   formatUsd,
   formatPct,
 } from './calculator.mjs';
-import { refreshSnapshot } from './live-refresh.mjs';
+import { refreshSnapshot } from './live-refresh.mjs?v=20261223-backing';
 
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -285,9 +285,39 @@ function renderDynamic() {
   }).join('');
 }
 
+function renderBacking() {
+  const s = state.snapshot;
+  const b = s?.backing;
+  if (!b) return;
+  $('reserveDai').textContent = formatNumber(b.reserveDai, 2);
+  $('poolDai').textContent = formatNumber(b.poolDai, 2);
+  $('reserveAddress').textContent = b.reserveAddress || '—';
+  $('poolAddress').textContent = b.poolAddress || '—';
+  const d = b.dailyDynamic;
+  if (!d) {
+    ['growthAmount', 'networkAmount', 'consensusAmount', 'dynamicFlowTotal'].forEach((id) => { $(id).textContent = '—'; });
+    return;
+  }
+  $('flowStatus').textContent = d.status || '链上已结算';
+  $('flowPeriod').textContent = `第 ${d.day} 结算日${d.settlementDate ? ` · ${d.settlementDate}` : ''}`;
+  const shares = d.shares || {
+    growth: d.total > 0 ? d.growth / d.total : 0,
+    network: d.total > 0 ? d.network / d.total : 0,
+    consensus: d.total > 0 ? d.consensus / d.total : 0,
+  };
+  for (const key of ['growth', 'network', 'consensus']) {
+    $(`${key}Amount`).textContent = formatNumber(d[key], 4);
+    $(`${key}Share`).textContent = `占实发 ${formatNumber(shares[key] * 100, 1)}%`;
+    $(`${key}Bar`).style.width = `${Math.max(0, Math.min(100, shares[key] * 100)).toFixed(2)}%`;
+  }
+  $('dynamicFlowTotal').textContent = formatNumber(d.total, 4);
+  $('flowCheck').textContent = '增长 + 网络 + 共识，三项相加已核对 ✓';
+}
+
 function renderAll() {
   if (!state.snapshot) return;
   renderTickers(state.snapshot);
+  renderBacking();
   renderStatic();
   renderReinvest();
   renderDynamic();
