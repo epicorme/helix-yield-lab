@@ -210,6 +210,8 @@ export function projectReinvest({
   const endLgnsPrice = snapshot.market.lgnsPriceUsd * Math.pow(h, days);
   const lpPrincipalAi = L > 0 && endPrice > 0 ? (L / 2) / endPrice : 0;
   const lpPrincipalLgns = L > 0 && endLgnsPrice > 0 ? (L / 2) / endLgnsPrice : 0;
+  const lpPrincipalAiValue = L > 0 && endPrice > 0 ? L / 2 : 0;
+  const totalAiValue = lpRewardValue + lpPrincipalAiValue;
   const remainingPower = P;
   const totalBookEquity = remainingPower + lpPrincipal + lpRewardValue;
   const netOutputs = powerLegCash + lpPrincipal + lpRewardValue;
@@ -235,7 +237,9 @@ export function projectReinvest({
     endLgnsPrice,
     lpPrincipalAi,
     lpPrincipalLgns,
+    lpPrincipalAiValue,
     totalAiHeld: lpRewardTokens + lpPrincipalAi,
+    totalAiValue,
     powerDelta: remainingPower - P0,
     lpRewardTokens,
     lpRewardValue,
