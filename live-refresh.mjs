@@ -3,7 +3,7 @@
  * Official API, Anubis RPC and the monitor are all CORS-enabled, so no serverless
  * backend is required. The same build also works under the optional local Node server.
  */
-import { median } from './calculator.mjs?v=20261226-holdings';
+import { median } from './calculator.mjs?v=20261226-aivalue';
 
 const OFFICIAL = 'https://awakehelix.io/api/v1';
 const MONITOR = 'https://dixonwei.github.io/ailgns-monitor/data.json';
