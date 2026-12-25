@@ -204,6 +204,12 @@ export function projectReinvest({
   const endPrice = S0 * Math.pow(h, days);
   const lpRewardValue = lpRewardTokens * endPrice;
   const lpPrincipal = L;
+  // The model forms a balanced AiLGNS/LGNS LP at each contribution date.
+  // Both legs share the same assumed daily price path, so at year-end each
+  // leg still represents half of the LP principal's USD value.
+  const endLgnsPrice = snapshot.market.lgnsPriceUsd * Math.pow(h, days);
+  const lpPrincipalAi = L > 0 && endPrice > 0 ? (L / 2) / endPrice : 0;
+  const lpPrincipalLgns = L > 0 && endLgnsPrice > 0 ? (L / 2) / endLgnsPrice : 0;
   const remainingPower = P;
   const totalBookEquity = remainingPower + lpPrincipal + lpRewardValue;
   const netOutputs = powerLegCash + lpPrincipal + lpRewardValue;
@@ -226,6 +232,11 @@ export function projectReinvest({
     powerLegCash,
     lpContributionsUsd,
     lpPrincipal,
+    endLgnsPrice,
+    lpPrincipalAi,
+    lpPrincipalLgns,
+    totalAiHeld: lpRewardTokens + lpPrincipalAi,
+    powerDelta: remainingPower - P0,
     lpRewardTokens,
     lpRewardValue,
     miningGrossTokens,
