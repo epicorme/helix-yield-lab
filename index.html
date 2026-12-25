@@ -7,7 +7,7 @@
   <meta name="description" content="HELIX Yield Lab：AWAKE HELIX 静态收益、分批复投与 P 级动态奖励测算。">
   <meta name="author" content="松悬月">
   <title>HELIX Yield Lab · by 松悬月</title>
-  <link rel="stylesheet" href="./styles.css?v=20261226-holdings">
+  <link rel="stylesheet" href="./styles.css?v=20261226-aivalue">
 </head>
 <body>
   <div class="ambient ambient-a" aria-hidden="true"></div>
@@ -313,6 +313,19 @@
                 <p class="hold-note">两币等美元价值配成 LP，仍是池内本金</p>
               </article>
             </div>
+            <div class="ai-value-band">
+              <div class="ai-value-lead">
+                <span class="ai-coin-mark" aria-hidden="true">A</span>
+                <div>
+                  <span class="ai-value-label">手里的 AiLGNS 总价值 <small>LP 奖励＋LP 本金中的 AiLGNS · 按年末模型价 <span id="holdAiPrice">—</span>/枚折算</small></span>
+                  <div class="ai-value-number"><strong id="holdAiValue">—</strong><em>USD</em></div>
+                </div>
+              </div>
+              <div class="ai-value-breakdown">
+                <div><small>LP 累计奖励</small><strong id="holdAiRewardValue">—</strong><span id="holdAiRewardCount">—</span></div>
+                <div><small>LP 本金里的 AiLGNS</small><strong id="holdAiPrincipalValue">—</strong><span id="holdAiPrincipalCount">—</span></div>
+              </div>
+            </div>
             <div class="holdings-answer"><span class="answer-mark">→</span><p id="holdingsSummary">—</p></div>
           </article>
           <div class="kpi-grid four">
@@ -414,6 +427,6 @@
       <small>动态等级需要核对约 500 个候选钱包，通常需要十几秒。</small>
     </div>
   </div>
-  <script type="module" src="./app.js?v=20261226-holdings"></script>
+  <script type="module" src="./app.js?v=20261226-aivalue"></script>
 </body>
 </html>
