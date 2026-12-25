@@ -5,8 +5,8 @@ import {
   formatNumber,
   formatUsd,
   formatPct,
-} from './calculator.mjs?v=20261226-holdings';
-import { refreshSnapshot } from './live-refresh.mjs?v=20261226-holdings';
+} from './calculator.mjs?v=20261226-aivalue';
+import { refreshSnapshot } from './live-refresh.mjs?v=20261226-aivalue';
 
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -231,6 +231,12 @@ function renderReinvest() {
   $('holdLpAi').textContent = formatNumber(r.lpPrincipalAi, 4);
   $('holdLpLgns').textContent = formatNumber(r.lpPrincipalLgns, 2);
   $('holdLpUsd').textContent = r.lpPrincipal > 0 ? `本金市值 ${formatUsd(r.lpPrincipal, 0)}` : '没有配置 LP 本金';
+  $('holdAiValue').textContent = formatUsd(r.totalAiValue, 2);
+  $('holdAiPrice').textContent = formatUsd(r.endPrice, 2);
+  $('holdAiRewardValue').textContent = formatUsd(r.lpRewardValue, 2);
+  $('holdAiRewardCount').textContent = `${formatNumber(r.lpRewardTokens, 4)} 枚`;
+  $('holdAiPrincipalValue').textContent = formatUsd(r.lpPrincipalAiValue, 2);
+  $('holdAiPrincipalCount').textContent = `${formatNumber(r.lpPrincipalAi, 4)} 枚`;
   const powerText = formatNumber(r.remainingPower, 0);
   if (r.lpPrincipal > 0 || r.lpRewardTokens > 0) {
     const coinBreakdown = r.lpPrincipal > 0
