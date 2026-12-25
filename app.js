@@ -5,8 +5,8 @@ import {
   formatNumber,
   formatUsd,
   formatPct,
-} from './calculator.mjs';
-import { refreshSnapshot } from './live-refresh.mjs?v=20261223-backing';
+} from './calculator.mjs?v=20261226-holdings';
+import { refreshSnapshot } from './live-refresh.mjs?v=20261226-holdings';
 
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -218,6 +218,29 @@ function renderReinvest() {
     ? `固定币价 <b>${formatUsd(s.market.aiPriceUsd, 2)}</b>。LP 本金按美元价值保持不变。`
     : `AiLGNS / LGNS 同按 <b>${trendPct >= 0 ? '+' : '−'}${Math.abs(trendPct).toFixed(4)}%/日</b>${trendPct >= 0 ? '上涨' : '下跌'}；LP 无相对价无常损失，奖励按年末价格估值。`;
 
+  // Plain-language year-end inventory: what the user actually owns after 365 days.
+  $('holdingsSplit').textContent = `${pct}% 复投算力 · ${100 - pct}% 右螺旋 LP`;
+  $('holdingsMode').textContent = state.reinvestMode === 'flat' ? '币价不变' : '7日趋势上涨';
+  $('holdPower').textContent = formatNumber(r.remainingPower, 0);
+  const powerDeltaSign = r.powerDelta >= 0 ? '+' : '−';
+  $('holdPowerChange').textContent = `较初始 ${powerDeltaSign}${formatNumber(Math.abs(r.powerDelta), 0)} Power`;
+  $('holdPowerChange').className = `hold-change ${r.powerDelta > 0.5 ? 'positive' : r.powerDelta < -0.5 ? 'negative' : ''}`;
+  $('holdPowerNote').textContent = `初始 ${formatNumber(r.initialPower, 0)} Power；期间新增名义算力 ${formatNumber(r.newPowerNominal, 0)}，扣除每日衰减后为年末值`;
+  $('holdRewardAi').textContent = formatNumber(r.lpRewardTokens, 4);
+  $('holdRewardValue').textContent = r.lpRewardTokens > 0 ? `年末约 ${formatUsd(r.lpRewardValue, 0)}` : '没有配置 LP 奖励';
+  $('holdLpAi').textContent = formatNumber(r.lpPrincipalAi, 4);
+  $('holdLpLgns').textContent = formatNumber(r.lpPrincipalLgns, 2);
+  $('holdLpUsd').textContent = r.lpPrincipal > 0 ? `本金市值 ${formatUsd(r.lpPrincipal, 0)}` : '没有配置 LP 本金';
+  const powerText = formatNumber(r.remainingPower, 0);
+  if (r.lpPrincipal > 0 || r.lpRewardTokens > 0) {
+    const coinBreakdown = r.lpPrincipal > 0
+      ? `（${formatNumber(r.lpRewardTokens, 4)} 累计奖励 + ${formatNumber(r.lpPrincipalAi, 4)} 在 LP 本金里）`
+      : '（全部是累计 LP 奖励）';
+    $('holdingsSummary').innerHTML = `一年后：<b>${powerText} Power</b> 算力；权益内含 <b>${formatNumber(r.totalAiHeld, 4)} AiLGNS</b>${coinBreakdown}` +
+      (r.lpPrincipalLgns > 0 ? `，以及 LP 本金里的 <b>${formatNumber(r.lpPrincipalLgns, 2)} LGNS</b>` : '') + '。';
+  } else {
+    $('holdingsSummary').innerHTML = `一年后：<b>${powerText} Power</b> 算力；全部挖矿奖励每日卖出换 Power，不再持有 LP 奖励或 LP 本金。`;
+  }
   $('reinvestBook').textContent = formatUsd(r.totalBookEquity, 0);
   $('reinvestProfit').textContent = signedUsd(r.netProfit, 0);
   $('reinvestProfit').style.color = r.netProfit >= 0 ? 'var(--cyan)' : 'var(--red)';
